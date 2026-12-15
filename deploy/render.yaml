@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: smart-campus-lost-and-found
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn backend.app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: AUTH_SECRET
+        generateValue: true
+      - key: SEED_ON_STARTUP
+        value: "true"
+      - key: DATABASE_URL
+        value: sqlite:///./data/campus_lost_found.db
+      - key: UPLOAD_DIR
+        value: ./data/uploads

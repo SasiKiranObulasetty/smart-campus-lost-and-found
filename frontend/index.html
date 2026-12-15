@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Campus Lost &amp; Found</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">LF</div>
+        <div>
+          <h1>Smart Campus Lost &amp; Found</h1>
+          <p class="subtitle">TF-IDF + Jaccard Item Matching &amp; Staff-Verified Recovery</p>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="health-pill" id="healthSummary">
+          <span class="dot"></span>
+          <span id="healthText">Loading status...</span>
+        </div>
+
+        <button type="button" class="icon-btn" id="notifShortcutBtn" title="View Notifications">
+          Notifications <span class="badge-count" id="unreadBadge">0</span>
+        </button>
+
+        <div id="authStatusArea" class="auth-area">
+          <button type="button" class="btn btn-secondary btn-sm" id="openAuthModalBtn">Sign In / Register</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs" role="tablist" aria-label="Campus Lost and Found Sections">
+      <button type="button" class="tab-btn active" data-tab="browse" role="tab" aria-selected="true">
+        Browse &amp; Search
+      </button>
+      <button type="button" class="tab-btn" data-tab="report" role="tab" aria-selected="false">
+        Report Lost / Found
+      </button>
+      <button type="button" class="tab-btn" data-tab="matches" role="tab" aria-selected="false">
+        Match Suggestions
+      </button>
+      <button type="button" class="tab-btn" data-tab="claims" role="tab" aria-selected="false">
+        Claims &amp; Staff Verification
+      </button>
+      <button type="button" class="tab-btn" data-tab="notifications" role="tab" aria-selected="false">
+        Notifications <span class="tab-pill" id="tabNotifCount">0</span>
+      </button>
+    </nav>
+
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+    <!-- TAB 1: BROWSE & SEARCH -->
+    <section id="tab-browse" class="tab-panel active">
+      <div class="card filter-card">
+        <div class="filter-grid">
+          <div class="field">
+            <label for="filterQuery">Keyword Search</label>
+            <input type="text" id="filterQuery" placeholder="Search title, description, tags, building..." />
+          </div>
+          <div class="field">
+            <label for="filterType">Report Type</label>
+            <select id="filterType">
+              <option value="">All Types</option>
+              <option value="lost">Lost</option>
+              <option value="found">Found</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filterCategory">Category</label>
+            <select id="filterCategory">
+              <option value="">All Categories</option>
+              <option value="id_card">ID Card</option>
+              <option value="electronics">Electronics</option>
+              <option value="books">Books</option>
+              <option value="keys">Keys</option>
+              <option value="accessories">Accessories</option>
+              <option value="clothing">Clothing</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filterStatus">Status</label>
+            <select id="filterStatus">
+              <option value="">All Statuses</option>
+              <option value="open">Open</option>
+              <option value="claimed">Claimed</option>
+              <option value="resolved">Resolved</option>
+              <option value="closed">Closed</option>
+            </select>
+          </div>
+          <div class="filter-actions">
+            <button type="button" class="btn btn-primary" id="applyFiltersBtn">Search</button>
+            <button type="button" class="btn btn-ghost" id="resetFiltersBtn">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="itemsGrid" class="items-grid"></div>
+    </section>
+
+    <!-- TAB 2: REPORT LOST / FOUND -->
+    <section id="tab-report" class="tab-panel">
+      <div class="card form-card">
+        <div class="section-header">
+          <div>
+            <h2>Report a Lost or Found Item</h2>
+            <p class="muted">Provide accurate descriptors, location, and optional photo upload for automatic matching.</p>
+          </div>
+          <span class="pill pill-info" id="reportAuthHint">Sign in required to submit</span>
+        </div>
+
+        <form id="reportForm" class="form-grid">
+          <div class="field">
+            <label for="reportType">Report Type *</label>
+            <select id="reportType" name="report_type" required>
+              <option value="lost">Lost Item</option>
+              <option value="found">Found Item</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="reportCategory">Category *</label>
+            <select id="reportCategory" name="category" required>
+              <option value="id_card">ID Card</option>
+              <option value="electronics">Electronics</option>
+              <option value="books">Books</option>
+              <option value="keys">Keys</option>
+              <option value="accessories">Accessories</option>
+              <option value="clothing">Clothing</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div class="field span-2">
+            <label for="reportTitle">Item Title *</label>
+            <input type="text" id="reportTitle" name="title" required minlength="3" maxlength="160"
+                   placeholder="e.g., Space Gray MacBook Pro 14-inch with Robotics Sticker" />
+          </div>
+
+          <div class="field">
+            <label for="reportLocation">Campus Location *</label>
+            <input type="text" id="reportLocation" name="location" required minlength="2" maxlength="120"
+                   placeholder="e.g., Engineering Hall - Room 304" />
+          </div>
+
+          <div class="field">
+            <label for="reportDate">Date Occurred *</label>
+            <input type="date" id="reportDate" name="date_occurred" required />
+          </div>
+
+          <div class="field span-2">
+            <label for="reportTags">Tags (comma-separated)</label>
+            <input type="text" id="reportTags" name="tags" maxlength="300"
+                   placeholder="e.g., macbook, space gray, sleeve, robotics" />
+          </div>
+
+          <div class="field span-2">
+            <label for="reportDescription">Detailed Description *</label>
+            <textarea id="reportDescription" name="description" rows="4" required minlength="8" maxlength="2000"
+                      placeholder="Describe distinguishing marks, stickers, serial digits, cover color, or contents..."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="reportFile">Photo Upload (optional, PNG/JPG/WEBP/GIF &le; 5MB)</label>
+            <input type="file" id="reportFile" name="file" accept=".png,.jpg,.jpeg,.webp,.gif,image/*" />
+          </div>
+
+          <div class="field">
+            <label for="reportImageHash">Or Image Hash Signature (optional)</label>
+            <input type="text" id="reportImageHash" name="image_hash" maxlength="64"
+                   placeholder="Auto-computed on upload if file attached" />
+          </div>
+
+          <div class="form-footer span-2">
+            <button type="submit" class="btn btn-primary">Submit Item Report</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 3: MATCH SUGGESTIONS -->
+    <section id="tab-matches" class="tab-panel">
+      <div class="card filter-card">
+        <div class="match-toolbar">
+          <div class="field grow">
+            <label for="matchItemSelect">Inspect Matches For Specific Item (or view all Lost &harr; Found pairs)</label>
+            <select id="matchItemSelect">
+              <option value="">All Open Lost &harr; Found Pairs (System-Wide)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="matchMinScore">Min Confidence (%)</label>
+            <input type="number" id="matchMinScore" min="0" max="100" value="20" step="5" />
+          </div>
+          <div class="filter-actions">
+            <button type="button" class="btn btn-primary" id="refreshMatchesBtn">Run Matcher</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="matchesList" class="matches-list"></div>
+    </section>
+
+    <!-- TAB 4: CLAIMS & STAFF VERIFICATION -->
+    <section id="tab-claims" class="tab-panel">
+      <div class="card filter-card">
+        <div class="section-header">
+          <div>
+            <h2>Claims &amp; Staff Verification Workflow</h2>
+            <p class="muted" id="claimsRoleHint">Sign in to view your claims or verify pending claims (staff).</p>
+          </div>
+          <div class="inline-controls">
+            <select id="claimStatusFilter">
+              <option value="">All Claims</option>
+              <option value="pending">Pending</option>
+              <option value="approved">Approved</option>
+              <option value="rejected">Rejected</option>
+            </select>
+            <button type="button" class="btn btn-secondary btn-sm" id="refreshClaimsBtn">Refresh</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="claimsList" class="claims-list"></div>
+    </section>
+
+    <!-- TAB 5: NOTIFICATIONS -->
+    <section id="tab-notifications" class="tab-panel">
+      <div class="card filter-card">
+        <div class="section-header">
+          <div>
+            <h2>Notifications Feed</h2>
+            <p class="muted">Real-time alerts when matching items appear or claims are reviewed.</p>
+          </div>
+          <div class="inline-controls">
+            <label class="checkbox-label">
+              <input type="checkbox" id="notifUnreadOnly" /> Unread only
+            </label>
+            <button type="button" class="btn btn-secondary btn-sm" id="markAllReadBtn">Mark All Read</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="refreshNotifsBtn">Refresh</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="notificationsList" class="notifications-list"></div>
+    </section>
+  </main>
+
+  <!-- AUTH MODAL -->
+  <div id="authModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-backdrop" id="authModalBackdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="authModalTitle">Campus Account Access</h3>
+        <button type="button" class="close-btn" id="closeAuthModalBtn" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="demo-box">
+        <p class="demo-title">Demo Accounts (Seeded on First Launch)</p>
+        <div class="demo-actions">
+          <button type="button" class="btn btn-ghost btn-sm" data-demo-email="student1@campus.edu" data-demo-pass="StudentPass123!">
+            Fill Student (Aarav)
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" data-demo-email="student2@campus.edu" data-demo-pass="StudentPass123!">
+            Fill Student (Maya)
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" data-demo-email="staff@campus.edu" data-demo-pass="StaffPass123!">
+            Fill Staff (Jordan)
+          </button>
+        </div>
+      </div>
+
+      <div class="auth-switch">
+        <button type="button" class="switch-btn active" id="showLoginFormBtn">Sign In</button>
+        <button type="button" class="switch-btn" id="showRegisterFormBtn">Register</button>
+      </div>
+
+      <form id="loginForm" class="stack-form">
+        <div class="field">
+          <label for="loginEmail">Campus Email</label>
+          <input type="email" id="loginEmail" required placeholder="student1@campus.edu" />
+        </div>
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" required placeholder="Enter password" />
+        </div>
+        <button type="submit" class="btn btn-primary full-width">Sign In</button>
+      </form>
+
+      <form id="registerForm" class="stack-form hidden">
+        <div class="field">
+          <label for="regName">Full Name</label>
+          <input type="text" id="regName" required minlength="2" placeholder="Alex Rivera" />
+        </div>
+        <div class="field">
+          <label for="regEmail">Campus Email</label>
+          <input type="email" id="regEmail" required placeholder="alex.rivera@campus.edu" />
+        </div>
+        <div class="field">
+          <label for="regCampusId">Campus ID</label>
+          <input type="text" id="regCampusId" required minlength="3" placeholder="STU-2026-3310" />
+        </div>
+        <div class="field">
+          <label for="regRole">Role</label>
+          <select id="regRole">
+            <option value="student">Student</option>
+            <option value="staff">Staff</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="regPassword">Password (min 8 chars)</label>
+          <input type="password" id="regPassword" required minlength="8" placeholder="Create strong password" />
+        </div>
+        <button type="submit" class="btn btn-primary full-width">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- CLAIM SUBMISSION MODAL -->
+  <div id="claimModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="claimModalTitle">
+    <div class="modal-backdrop" id="claimModalBackdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="claimModalTitle">Submit Ownership Claim</h3>
+        <button type="button" class="close-btn" id="closeClaimModalBtn" aria-label="Close">&times;</button>
+      </div>
+      <p id="claimTargetSummary" class="muted"></p>
+      <form id="claimForm" class="stack-form">
+        <input type="hidden" id="claimItemId" />
+        <input type="hidden" id="claimMatchedItemId" />
+        <div class="field">
+          <label for="claimProof">Ownership Proof Details * (min 10 chars)</label>
+          <textarea id="claimProof" rows="4" required minlength="10" maxlength="1500"
+                    placeholder="Describe unique serial numbers, lock screen wallpaper, stickers, or exact contents only the owner knows..."></textarea>
+        </div>
+        <div class="field">
+          <label for="claimContact">Pickup / Contact Note (optional)</label>
+          <input type="text" id="claimContact" maxlength="200" placeholder="Available weekdays 1-4 PM at Student Center" />
+        </div>
+        <button type="submit" class="btn btn-primary full-width">Submit Claim for Staff Review</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

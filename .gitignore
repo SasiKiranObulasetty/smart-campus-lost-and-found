@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+env/
+.env
+data/campus_lost_found.db
+data/uploads/*
+!data/uploads/.gitkeep
+*.db
+*.sqlite
+*.sqlite3
+.DS_Store
+Thumbs.db

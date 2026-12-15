@@ -1,0 +1,17 @@
+services:
+  smart-campus-lost-found:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: sqlite:////app/data/campus_lost_found.db
+      UPLOAD_DIR: /app/data/uploads
+      AUTH_SECRET: ${AUTH_SECRET:-change-me-in-compose-env}
+      SEED_ON_STARTUP: "true"
+    volumes:
+      - lost_found_data:/app/data
+
+volumes:
+  lost_found_data:

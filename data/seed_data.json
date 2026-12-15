@@ -1,0 +1,115 @@
+{
+  "users": [
+    {
+      "full_name": "Aarav Patel",
+      "email": "student1@campus.edu",
+      "campus_id": "STU-2026-1041",
+      "role": "student",
+      "password": "StudentPass123!"
+    },
+    {
+      "full_name": "Maya Lin",
+      "email": "student2@campus.edu",
+      "campus_id": "STU-2026-2088",
+      "role": "student",
+      "password": "StudentPass123!"
+    },
+    {
+      "full_name": "Jordan Brooks",
+      "email": "staff@campus.edu",
+      "campus_id": "STF-0042",
+      "role": "staff",
+      "password": "StaffPass123!"
+    }
+  ],
+  "items": [
+    {
+      "reporter_email": "student1@campus.edu",
+      "report_type": "lost",
+      "title": "Blue Campus Student ID Card in Clear Lanyard",
+      "description": "Lost my blue student ID card inside a clear plastic badge holder attached to a navy campus lanyard near the Science Library second floor study tables.",
+      "category": "id_card",
+      "location": "Science Library - 2nd Floor",
+      "days_ago": 2,
+      "tags": "student id, lanyard, navy, badge holder, science library",
+      "image_hash": "a1b2c3d4e5f60708192a3b4c5d6e7f80"
+    },
+    {
+      "reporter_email": "staff@campus.edu",
+      "report_type": "found",
+      "title": "Student ID Badge with Navy Campus Lanyard",
+      "description": "Found a blue university student ID card in a clear sleeve on a navy lanyard beside the Science Library 2nd floor printer kiosk.",
+      "category": "id_card",
+      "location": "Science Library - 2nd Floor",
+      "days_ago": 2,
+      "tags": "id card, lanyard, navy, clear sleeve, science library",
+      "image_hash": "a1b2c3d4e5f60708192a3b4c5d6e7f80"
+    },
+    {
+      "reporter_email": "student1@campus.edu",
+      "report_type": "lost",
+      "title": "Space Gray MacBook Pro 14-inch with Robotics Sticker",
+      "description": "Left my 14-inch Space Gray MacBook Pro in a dark gray padded sleeve at Engineering Hall Room 304 after the afternoon lab. Has a hexagonal robotics club sticker on the lid.",
+      "category": "electronics",
+      "location": "Engineering Hall - Room 304",
+      "days_ago": 1,
+      "tags": "macbook pro, laptop, space gray, robotics sticker, sleeve",
+      "image_hash": "778899aabbccddeeff00112233445566"
+    },
+    {
+      "reporter_email": "student2@campus.edu",
+      "report_type": "found",
+      "title": "Apple MacBook Pro Laptop in Gray Sleeve",
+      "description": "Turned in a 14-inch Space Gray MacBook Pro inside a charcoal sleeve found under a desk in Engineering Hall 304. Lid has a robotics club decal.",
+      "category": "electronics",
+      "location": "Engineering Hall - Room 304",
+      "days_ago": 1,
+      "tags": "macbook, laptop, gray sleeve, robotics decal, engineering hall",
+      "image_hash": "778899aa00112233445566778899aabb"
+    },
+    {
+      "reporter_email": "student2@campus.edu",
+      "report_type": "lost",
+      "title": "Silver Keychain with Brass Dorm Key and Brass Tag",
+      "description": "Dropped a silver split key ring holding two brass dorm keys, a mailbox key, and a small blue carabiner clip near the North Quad bike racks.",
+      "category": "keys",
+      "location": "North Quad Bike Racks",
+      "days_ago": 3,
+      "tags": "keys, dorm key, silver ring, blue carabiner, north quad",
+      "image_hash": null
+    },
+    {
+      "reporter_email": "staff@campus.edu",
+      "report_type": "found",
+      "title": "Key Ring with Three Keys and Blue Carabiner",
+      "description": "Campus security picked up a silver key ring with brass keys and a blue aluminum carabiner along the pathway by the North Quad bike racks.",
+      "category": "keys",
+      "location": "North Quad Bike Racks",
+      "days_ago": 2,
+      "tags": "key ring, brass keys, blue carabiner, north quad",
+      "image_hash": null
+    },
+    {
+      "reporter_email": "student1@campus.edu",
+      "report_type": "lost",
+      "title": "Organic Chemistry 8th Edition Hardcover Textbook",
+      "description": "Misplaced my Organic Chemistry 8th Edition hardcover book with yellow sticky tabs on chapters 4 to 9 in Student Union Cafe.",
+      "category": "books",
+      "location": "Student Union Cafe",
+      "days_ago": 4,
+      "tags": "textbook, organic chemistry, hardcover, sticky tabs, student union",
+      "image_hash": null
+    },
+    {
+      "reporter_email": "student2@campus.edu",
+      "report_type": "found",
+      "title": "Matte Black Hydro Flask 32oz Water Bottle",
+      "description": "Found a matte black 32oz insulated Hydro Flask water bottle with a mountain sticker near the Recreation Center basketball courts.",
+      "category": "accessories",
+      "location": "Recreation Center - Courts",
+      "days_ago": 1,
+      "tags": "hydro flask, water bottle, black, sticker, recreation center",
+      "image_hash": null
+    }
+  ]
+}
